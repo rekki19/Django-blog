@@ -1,0 +1,19 @@
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>My Blog</title>
+</head>
+<body>
+    <h1>Blog</h1>
+    {% for post in posts %}
+        <article>
+            <h2><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h2>
+            <p>{{ post.body|slice:":150" }}{% if post.body|length > 150 %}...{% endif %}</p>
+        </article>
+    {% empty %}
+        <p>No posts yet.</p>
+    {% endfor %}
+</body>
+</html>
